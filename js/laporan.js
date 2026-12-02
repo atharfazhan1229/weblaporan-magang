@@ -220,9 +220,79 @@ const wisnuActivityDescriptions = [
 const defaultWisnuEntries = Object.fromEntries(
   wisnuActivityDescriptions.map((description, index) => [index + 1, { description }])
 );
+const verdiActivityDescriptions = [
+  "Pengenalan tempat.",
+  "Merancang dan membuat kerangka website CIHO serta mengoperasikan mesin-mesin yang ada.",
+  "Melanjutkan kerangka website CIHO.",
+  "Melanjutkan pembuatan website dan membuat konten promosi CIHO.",
+  "Libur (off).",
+  "Melakukan proses cutting.",
+  "Melakukan proses cutting dan finishing, serta melanjutkan pembuatan website.",
+  "Melanjutkan pembuatan website dan membuat konten promosi.",
+  "Melanjutkan pembuatan website.",
+  "Libur (off).",
+  "Melanjutkan pembuatan website.",
+  "Melanjutkan pembuatan website.",
+  "Melanjutkan pembuatan website.",
+  "Melakukan proses cutting, laminasi, dan finishing.",
+  "Melanjutkan pembuatan website.",
+  "Libur (off).",
+  "Melanjutkan pembuatan website dan membuat konten.",
+  "Melanjutkan pembuatan website.",
+  "Mengambil video, mencetak banner, melakukan shimming, dan melanjutkan website.",
+  "Membuat banner dan website.",
+  "Melakukan proses cutting dan melanjutkan website.",
+  "Libur (off).",
+  "Melanjutkan pembuatan website.",
+  "Melanjutkan pembuatan website dan memperbaiki bug.",
+  "Membantu membuat spanduk, melakukan shimming, dan melanjutkan website.",
+  "Membantu membuat spanduk, melakukan shimming, dan melanjutkan website.",
+  "Melanjutkan dan membuat desain untuk melengkapi website.",
+  "Libur (off).",
+  "Mempelajari dan mengoperasikan mesin A3, serta mencetak.",
+  "Melakukan laminasi doff, mengunggah kode ke GitHub, dan cutting.",
+  "Cutting voucher dan melanjutkan mengunggah kode ke GitHub.",
+  "Mencetak brosur, melakukan cutting, mencetak dengan mesin A3, dan melanjutkan website.",
+  "Membantu memindahkan barang dari gudang ke toko.",
+  "Melakukan cutting website, membuat spanduk dan shimming, serta cutting barcode, buku, dan hasil cetak A3.",
+  "Libur (off).",
+  "Cutting postcard BTS dan stiker, serta melanjutkan website.",
+  "Melanjutkan website dan melakukan cutting.",
+  "Cutting kartu ucapan atau permohonan.",
+  "Melanjutkan desain pada bagian utama website.",
+  "Libur (off).",
+  "Melanjutkan memperbaiki barisan kode pada bagian bawah website.",
+  "Izin mengikuti tes psikotes yang diadakan sekolah.",
+  "Membuat dan melipat amplop, serta cutting kartu ucapan.",
+  "Membuat pita untuk amplop dan membantu membuat spanduk.",
+  "Membuat buku dan amplop, serta membuat spanduk.",
+  "Libur (off).",
+  "Izin ke sekolah mengikuti ABM dan pelatihan IT for Business.",
+  "Membentuk tempat krayon, mencetak, dan cutting kartu ucapan.",
+  "Melanjutkan website, mengunggahnya ke Google, dan memastikan website dapat diakses.",
+  "Membantu membuat spanduk, melakukan cutting, dan mencetak dengan mesin A3.",
+  "Membantu membuat spanduk dan cutting hasil cetak A3.",
+  "Libur (off).",
+  "Mencetak dengan mesin A3, membuat paper bag, dan mini bag.",
+  "Memperbaiki error yang terjadi di Vercel.",
+  "Cutting undangan, membuat spanduk, dan melanjutkan finishing website.",
+  "Melakukan proses cutting untuk event.",
+  "Membuat banner, melakukan laminasi, dan cutting kartu nama.",
+  "Libur (off).",
+  "Membuat dan cutting spanduk, serta mencetak stiker A3.",
+  "Perpisahan bersama karyawan Ciho Jakarta Printshop."
+];
+const defaultVerdiEntries = Object.fromEntries(
+  verdiActivityDescriptions.map((description, index) => [index + 1, { description }])
+);
 let selectedMonth = "all";
 let selectedMember = 1;
-let journalData = { 1: defaultLinggaEntries, 3: defaultRikiEntries, 5: defaultWisnuEntries };
+let journalData = {
+  1: defaultLinggaEntries,
+  3: defaultRikiEntries,
+  4: defaultVerdiEntries,
+  5: defaultWisnuEntries
+};
 let journalSaveTimer;
 
 function getScheduledDate(dayNumber) {
@@ -342,6 +412,7 @@ try {
         ...parsedJournal,
         1: linggaEntries,
         3: mergeDefaultEntries(defaultRikiEntries, parsedJournal[3]),
+        4: mergeDefaultEntries(defaultVerdiEntries, parsedJournal[4]),
         5: mergeDefaultEntries(defaultWisnuEntries, parsedJournal[5])
       };
       shouldPersistJournal = true;
