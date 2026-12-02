@@ -21,7 +21,9 @@ const journalStorageKey = "laporan-magang-jurnal-v1";
 const searchInput = document.querySelector("#activity-search");
 const emptyState = document.querySelector("#empty-state");
 const resultsCount = document.querySelector("#results-count");
-const monthButtons = [...document.querySelectorAll(".filter-button")];
+const monthButtons = [...document.querySelectorAll(".month-filter-button")];
+const statusButtons = [...document.querySelectorAll(".status-filter-button")];
+const statusCounts = [...document.querySelectorAll("[data-status-count]")];
 const memberTabs = [...document.querySelectorAll(".journal-member-tab")];
 const memberJournalCount = document.querySelector("#member-journal-count");
 const journalSaveStatus = document.querySelector("#journal-save-status");
@@ -286,6 +288,7 @@ const defaultVerdiEntries = Object.fromEntries(
   verdiActivityDescriptions.map((description, index) => [index + 1, { description }])
 );
 let selectedMonth = "all";
+let selectedStatus = "all";
 let selectedMember = 1;
 let journalData = {
   1: defaultLinggaEntries,
@@ -318,15 +321,34 @@ function isComplete(entry) {
   return Boolean(entry && typeof entry.description === "string" && entry.description.trim());
 }
 
+function matchesActivityFilters(dayNumber, entry, keyword) {
+  const dateValue = getScheduledDate(dayNumber);
+  const date = formatActivityDate(dateValue);
+  const text = `${dateValue} ${date.weekday} ${date.day} ${date.month} ${entry.description || ""}`.toLocaleLowerCase("id-ID");
+  const matchesMonth = selectedMonth === "all" || dateValue.startsWith(selectedMonth);
+  const completed = isComplete(entry);
+  const matchesStatus = selectedStatus === "all" || (selectedStatus === "filled" ? completed : !completed);
+  return matchesMonth && matchesStatus && text.includes(keyword);
+}
+
 function updateMemberProgress() {
-  const completed = Object.values(getMemberEntries(selectedMember)).filter(isComplete).length;
-  const tab = memberTabs.find((item) => Number(item.dataset.member) === selectedMember);
-  const memberName = tab.dataset.memberName;
-  memberJournalCount.textContent = `${memberName}: ${completed} dari ${activityDayCount} hari terisi`;
+  const memberEntries = getMemberEntries(selectedMember);
+  const allDays = Array.from({ length: activityDayCount }, (_, index) => index + 1);
+  const completed = allDays.filter((dayNumber) => isComplete(memberEntries[dayNumber])).length;
+  memberJournalCount.textContent = `${completed} / ${activityDayCount} hari terisi`;
+
+  const monthDays = allDays.filter((dayNumber) => selectedMonth === "all" || getScheduledDate(dayNumber).startsWith(selectedMonth));
+  const completedInMonth = monthDays.filter((dayNumber) => isComplete(memberEntries[dayNumber])).length;
+  statusCounts.forEach((count) => {
+    if (count.dataset.statusCount === "all") count.textContent = String(monthDays.length);
+    if (count.dataset.statusCount === "filled") count.textContent = String(completedInMonth);
+    if (count.dataset.statusCount === "empty") count.textContent = String(monthDays.length - completedInMonth);
+  });
 
   memberTabs.forEach((item) => {
     const number = Number(item.dataset.member);
-    const count = Object.values(getMemberEntries(number)).filter(isComplete).length;
+    const entries = getMemberEntries(number);
+    const count = allDays.filter((dayNumber) => isComplete(entries[dayNumber])).length;
     item.textContent = `${item.dataset.memberName} · ${count}/60`;
   });
 }
@@ -336,16 +358,11 @@ function renderActivities() {
   const memberEntries = getMemberEntries(selectedMember);
   const days = Array.from({ length: activityDayCount }, (_, index) => {
     const dayNumber = index + 1;
-    const scheduledDate = getScheduledDate(dayNumber);
     const entry = memberEntries[dayNumber] || {};
-    const dateValue = scheduledDate;
-    const date = formatActivityDate(dateValue);
-    const text = `${dateValue} ${date.weekday} ${entry.description || ""}`.toLocaleLowerCase("id-ID");
-    const matchesMonth = selectedMonth === "all" || dateValue.startsWith(selectedMonth);
-    return { dayNumber, dateValue, date, entry, matchesMonth, matchesSearch: text.includes(keyword) };
-  }).filter((day) => day.matchesMonth && day.matchesSearch);
+    return { dayNumber, date: formatActivityDate(getScheduledDate(dayNumber)), entry };
+  }).filter(({ dayNumber, entry }) => matchesActivityFilters(dayNumber, entry, keyword));
 
-  activityList.innerHTML = days.map(({ dayNumber, dateValue, date, entry }) => {
+  activityList.innerHTML = days.map(({ dayNumber, date, entry }) => {
     const completed = isComplete(entry);
     return `<details class="activity-entry" data-day="${dayNumber}">
       <summary>
@@ -451,6 +468,17 @@ monthButtons.forEach((button) => {
     renderActivities();
   });
 });
+statusButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedStatus = button.dataset.status;
+    statusButtons.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    renderActivities();
+  });
+});
 searchInput.addEventListener("input", renderActivities);
 
 activityList.addEventListener("input", (event) => {
@@ -467,6 +495,20 @@ activityList.addEventListener("input", (event) => {
   journalSaveTimer = window.setTimeout(saveJournalData, 250);
 });
 
+activityList.addEventListener("change", (event) => {
+  if (!event.target.matches("[data-field]")) return;
+  const card = event.target.closest(".activity-entry");
+  if (!card) return;
+  const dayNumber = Number(card.dataset.day);
+  const entry = getMemberEntries(selectedMember)[dayNumber] || {};
+  const keyword = searchInput.value.trim().toLocaleLowerCase("id-ID");
+  card.hidden = !matchesActivityFilters(dayNumber, entry, keyword);
+  const visibleCount = activityList.querySelectorAll(".activity-entry:not([hidden])").length;
+  emptyState.hidden = visibleCount > 0;
+  const memberName = memberTabs.find((tab) => Number(tab.dataset.member) === selectedMember).dataset.memberName;
+  resultsCount.textContent = `Menampilkan ${visibleCount} dari 60 hari · ${memberName}`;
+});
+
 window.addEventListener("beforeunload", () => {
   window.clearTimeout(journalSaveTimer);
   saveJournalData();
@@ -476,16 +518,16 @@ renderActivities();
 }
 
 const galleryImages = [
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-jersey-kaos-baru.png", title: "Jersey printing & apparel", category: "MERCHANDISE" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-lanyard-medali.png", title: "Lanyard dan medali custom", category: "PRODUK CUSTOM" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-plakat-penghargaan.png", title: "Plakat akrilik penghargaan", category: "PRODUK CUSTOM" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-kemasan-box-mug-baru.png", title: "Hardbox dan mug custom", category: "KEMASAN" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-tumbler-custom-baru.png", title: "Tumbler custom", category: "SOUVENIR" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-backdrop-panggung-baru.png", title: "Backdrop panggung", category: "BANNER & REKLAME" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-label-botol-frozen-baru.png", title: "Label botol dan kemasan", category: "LABEL & STIKER" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-roll-up-banner-baru.png", title: "Roll up banner", category: "BANNER & REKLAME" },
-  { src: "https://ciho-digital-printing.vercel.app/images/portofolio-label-stiker-chromo-baru.png", title: "Label stiker chromo", category: "LABEL & STIKER" },
-  { src: "https://ciho-digital-printing.vercel.app/images/produk-kaos-custom-baru.png", title: "Kaos custom full print", category: "APPAREL" }
+  { src: "../assets/foto-dokumentasi-kelompok.png", title: "Foto bersama peserta magang", category: "FOTO DOKUMENTASI" },
+  { src: "../assets/foto-magang-mesin-cetak.png", title: "Mesin cetak di tempat magang", category: "FOTO DOKUMENTASI" },
+  { src: "../assets/foto-etalase-plakat-produk.png", title: "Etalase plakat dan produk custom", category: "PRODUK CUSTOM" },
+  { src: "../assets/foto-magang-mengoperasikan-mesin.png", title: "Mengoperasikan mesin cetak", category: "FOTO DOKUMENTASI" },
+  { src: "../assets/foto-magang-merakit-komputer.png", title: "Merakit komputer", category: "FOTO DOKUMENTASI" },
+  { src: "../assets/foto-magang-pengemasan.png", title: "Mengemas produk cetak", category: "FOTO DOKUMENTASI" },
+  { src: "../assets/foto-magang-pengerjaan-website.png", title: "Pengerjaan website perusahaan", category: "FOTO DOKUMENTASI" },
+  { src: "../assets/foto-powerbank-custom.png", title: "Powerbank custom", category: "PRODUK CUSTOM" },
+  { src: "../assets/foto-mesin-fotokopi.png", title: "Mesin fotokopi digital", category: "FOTO DOKUMENTASI" },
+  { src: "../assets/foto-lanyard-custom.png", title: "Lanyard dan medali custom", category: "PRODUK CUSTOM" }
 ];
 
 if (document.querySelector("#gallery-grid")) {

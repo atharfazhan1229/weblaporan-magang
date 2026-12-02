@@ -9,28 +9,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/laporan.css?v=19">
-  <script src="../js/laporan.js?v=4" defer></script>
+  <link rel="stylesheet" href="../css/laporan.css?v=32">
+  <script src="../js/laporan.js?v=22" defer></script>
 </head>
 <body data-page="beranda">
   <a class="skip-link" href="#konten">Lewati ke konten</a>
   <header class="site-header">
-    <a class="brand" href="#beranda" aria-label="Laporan Magang — kembali ke bagian awal"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"><span class="brand-title">Laporan Magang</span></a>
+    <a class="brand" href="#beranda" aria-label="CIHOPRINTSHOP — kembali ke bagian awal"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"></a>
     <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
       <a href="#perusahaan">Perusahaan</a><a href="#jurnal">Jurnal</a><a href="#dokumentasi">Dokumentasi</a><a href="#tentang">Tentang Kami</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-button theme-toggle" type="button" aria-label="Aktifkan tema terang" title="Ubah tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
+      <button class="icon-button theme-toggle" type="button" aria-label="Aktifkan tema terang" title="Ubah tema"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
     </div>
   </header>
   <main id="konten">
     <section class="hero hero-home" id="beranda" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> KEGIATAN MAGANG · CIHOPRINTSHOP</p>
-        <h1 id="hero-title">Belajar<br><span>berkarya.</span></h1>
+        <h1 id="hero-title">Internship<br><span>Report</span></h1>
         <p class="hero-description">Laporan kegiatan magang di CIHOPRINTSHOP. Serta membantu pembuatan website perusahaan.</p>
-        <div class="hero-meta"><span class="meta-icon" aria-hidden="true">⌖</span><span><strong>CIHOPRINTSHOP</strong><small>2 Oktober – 30 November 2026 · 5 Anggota</small></span></div>
+        <div class="hero-meta"><img class="meta-icon" src="../assets/logo-ciho-emblem-hd.png" alt="" aria-hidden="true"><span><strong>CIHOPRINTSHOP</strong><small>2 Oktober – 30 November 2026 · 5 Anggota</small></span></div>
         <div class="hero-actions">
           <a class="button button-primary" href="#jurnal">Buka jurnal magang <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="https://ciho-digital-printing.vercel.app/" target="_blank" rel="noopener noreferrer">Website perusahaan <span aria-hidden="true">↗</span></a>
@@ -100,17 +100,25 @@
           <button type="button" class="journal-member-tab" role="tab" id="journal-tab-5" aria-controls="activity-list" aria-selected="false" data-member="5" data-member-name="Wisnu Aditya Putra">Wisnu Aditya Putra</button>
         </div>
         <div class="journal-toolbar">
-          <label class="search-box"><span class="visually-hidden">Cari tanggal atau deskripsi pekerjaan</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="activity-search" type="search" placeholder="Cari tanggal atau deskripsi..." autocomplete="off"></label>
+          <label class="search-box"><span class="visually-hidden">Cari tanggal atau aktivitas pekerjaan</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="activity-search" type="search" placeholder="Cari tanggal atau aktivitas..." autocomplete="off"></label>
           <div class="filter-group" role="group" aria-label="Filter bulan">
-            <button type="button" class="filter-button is-active" data-month="all" aria-pressed="true">Semua <span>60</span></button>
-            <button type="button" class="filter-button" data-month="2026-10" aria-pressed="false">Oktober <span>30</span></button>
-            <button type="button" class="filter-button" data-month="2026-11" aria-pressed="false">November <span>30</span></button>
+            <button type="button" class="filter-button month-filter-button is-active" data-month="all" aria-pressed="true">Semua <span>60</span></button>
+            <button type="button" class="filter-button month-filter-button" data-month="2026-10" aria-pressed="false">Oktober <span>30</span></button>
+            <button type="button" class="filter-button month-filter-button" data-month="2026-11" aria-pressed="false">November <span>30</span></button>
           </div>
         </div>
-        <div class="journal-summary"><p class="journal-hint">Klik tanggal untuk mengisi deskripsi pekerjaan hari itu. Isian tersimpan otomatis di browser ini.</p><p class="journal-count" id="member-journal-count" aria-live="polite">Lingga Wirya Prayata: 0 dari 60 hari terisi</p></div>
+        <div class="journal-status-filter">
+          <span class="journal-filter-label" id="journal-status-label">Status isian</span>
+          <div class="filter-group" role="group" aria-labelledby="journal-status-label">
+            <button type="button" class="filter-button status-filter-button is-active" data-status="all" aria-pressed="true">Semua <span data-status-count="all">60</span></button>
+            <button type="button" class="filter-button status-filter-button" data-status="filled" aria-pressed="false">Terisi <span data-status-count="filled">0</span></button>
+            <button type="button" class="filter-button status-filter-button" data-status="empty" aria-pressed="false">Kosong <span data-status-count="empty">60</span></button>
+          </div>
+        </div>
+        <div class="journal-summary"><p class="journal-hint">Klik tanggal untuk mengisi deskripsi pekerjaan hari itu. Isian tersimpan otomatis di browser ini.</p><p class="journal-count" id="member-journal-count" aria-live="polite">0 / 60 hari terisi</p></div>
         <p class="journal-date-note">Periode magang: 2 Oktober–30 November 2026 (60 hari kalender).</p>
         <div class="timeline" id="activity-list" role="tabpanel" aria-labelledby="journal-tab-1" aria-live="polite"></div>
-        <p class="empty-state" id="empty-state" hidden>Tidak ada tanggal yang cocok. Coba kata kunci atau filter bulan lain.</p>
+        <p class="empty-state" id="empty-state" hidden>Tidak ada tanggal yang cocok. Coba kata kunci atau filter lain.</p>
         <div class="journal-footer"><span id="results-count">Menampilkan 60 tanggal</span><span>60 HARI × 5 ANGGOTA</span></div>
         <p class="journal-save-status" id="journal-save-status" role="status">Jurnal tersimpan otomatis di browser ini.</p>
       </div>
@@ -118,7 +126,6 @@
     <section class="section section-wrap documentation-section page-section" id="dokumentasi" aria-labelledby="documentation-title">
       <div class="section-heading">
         <div><p class="eyebrow">DOKUMENTASI KEGIATAN</p><h1 class="page-title" id="documentation-title">Momen di balik<br><span>hasil karya.</span></h1></div>
-        <p class="heading-aside">Tambahkan foto dan video kegiatan magang.<br>Galeri referensi produk dapat diganti dengan bukti asli.</p>
       </div>
       <div class="photo-upload-row">
         <label class="button button-outline upload-button" for="photo-upload">Pilih foto kegiatan <span aria-hidden="true">↑</span></label>
@@ -137,7 +144,7 @@
           <div class="video-placeholder" id="video-placeholder"><span class="play-symbol" aria-hidden="true">▶</span><span>VIDEO DOKUMENTASI MAGANG</span><small>Pilih file video untuk melihat pratinjau</small></div>
         </div>
       </div>
-      <p class="gallery-disclaimer">Galeri awal berisi 10 referensi produk CIHOPRINTSHOP, bukan bukti foto kegiatan siswa. Pilih minimal 10 foto kegiatan asli beserta caption yang sesuai.</p>
+      <p class="gallery-disclaimer">Galeri berisi referensi produk CIHOPRINTSHOP dan foto dokumentasi kegiatan. Tambahkan minimal 10 foto kegiatan asli beserta caption yang sesuai.</p>
     </section>
     <section class="student-section page-section" id="tentang" aria-labelledby="student-title">
       <div class="section-wrap">
@@ -191,7 +198,7 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="section-wrap footer-main"><a class="brand footer-brand" href="#beranda"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"><span class="brand-title">Laporan Magang</span></a><p>CIHOPRINTSHOP - SMKN 20 Jakarta<br>Rekayasa Perangkat Lunak - 2 Oktober–30 November 2026</p><a class="footer-top" href="#konten">Kembali ke atas <span aria-hidden="true">↑</span></a></div><div class="section-wrap footer-bottom"><span>© 2026 LAPORAN MAGANG</span><a href="https://ciho-digital-printing.vercel.app/" target="_blank" rel="noopener noreferrer">CIHOPRINTSHOP ↗</a></div></footer>
+  <footer class="site-footer"><div class="section-wrap footer-main"><a class="brand footer-brand" href="#beranda"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"><span class="brand-title"></span></a><p>CIHOPRINTSHOP - SMKN 20 Jakarta<br>Rekayasa Perangkat Lunak - 2 Oktober–30 November 2026</p><a class="footer-top" href="#konten">Kembali ke atas <span aria-hidden="true">↑</span></a></div><div class="section-wrap footer-bottom"><span>© 2026 LAPORAN MAGANG</span><a href="https://ciho-digital-printing.vercel.app/" target="_blank" rel="noopener noreferrer">CIHOPRINTSHOP ↗</a></div></footer>
   <button class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
   <dialog class="lightbox" id="image-lightbox" aria-label="Tampilan foto lebih besar">
     <button class="lightbox-close" type="button" aria-label="Tutup foto">×</button><button class="lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
